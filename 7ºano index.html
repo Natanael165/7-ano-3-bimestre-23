@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática Divertida - 3º Bimestre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        h1 {
+            color: #2575fc;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .topic {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .topic.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 3px solid #2575fc;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #2575fc;
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .visualization {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .fraction-vis {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            border: 3px solid #2575fc;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .fraction-part {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: rgba(37, 117, 252, 0.7);
+            transition: height 1s ease;
+        }
+        
+        .decimal-vis {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6a11cb;
+        }
+        
+        .money-vis {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .coin {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            animation: coinFlip 2s infinite alternate;
+        }
+        
+        @keyframes coinFlip {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .operation-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #6a11cb;
+        }
+        
+        .interactive-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        button {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin: 10px;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        input {
+            padding: 10px;
+            border: 2px solid #2575fc;
+            border-radius: 5px;
+            margin: 0 10px;
+            width: 80px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .result {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: #6a11cb;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .visualization {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Matemática Divertida - 3º Bimestre</h1>
+        <p>Explore os conceitos de frações, números decimais e sistema monetário</p>
+        <nav>
+            <button class="nav-btn" onclick="showTopic('fracoes')">Frações</button>
+            <button class="nav-btn" onclick="showTopic('equivalentes')">Frações Equivalentes</button>
+            <button class="nav-btn" onclick="showTopic('decimais')">Números Decimais</button>
+            <button class="nav-btn" onclick="showTopic('operacoes')">Operações com Decimais</button>
+            <button class="nav-btn" onclick="showTopic('monetario')">Sistema Monetário</button>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <!-- Frações -->
+        <div id="fracoes" class="topic">
+            <h2>Frações: Leitura, Representação e Comparação</h2>
+            
+            <h3>O que é?</h3>
+            <p>Uma fração representa partes de um todo. É composta por dois números: o <span class="highlight">numerador</span> (partes consideradas) e o <span class="highlight">denominador</span> (total de partes).</p>
+            
+            <div class="visualization">
+                <div class="fraction-vis">
+                    <div class="fraction-part" id="frac1" style="height: 75%;"></div>
+                </div>
+                <div class="fraction-vis">
+                    <div class="fraction-part" id="frac2" style="height: 40%;"></div>
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>As frações são utilizadas para representar quantidades não inteiras, divisões de objetos, medidas e probabilidades.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Quando você divide uma pizza em 8 pedaços e come 3, você comeu <span class="highlight">3/8</span> da pizza.</p>
+                <p>Se você tem uma barra de chocolate dividida em 10 partes e come 7, você comeu <span class="highlight">7/10</span> da barra.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Compare as frações:</h3>
+                <p>Qual é maior: 2/5 ou 3/5?</p>
+                <button onclick="alert('3/5 é maior porque quando o denominador é igual, a fração com numerador maior representa uma quantidade maior.')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Frações Equivalentes -->
+        <div id="equivalentes" class="topic">
+            <h2>Frações Equivalentes</h2>
+            
+            <h3>O que são?</h3>
+            <p>Frações equivalentes são frações que representam a mesma parte do todo, mesmo tendo numeradores e denominadores diferentes.</p>
+            
+            <div class="visualization">
+                <div class="fraction-vis">
+                    <div class="fraction-part" style="height: 50%;"></div>
+                    <p style="text-align: center; margin-top: 10px;">1/2</p>
+                </div>
+                <div class="fraction-vis">
+                    <div class="fraction-part" style="height: 50%;"></div>
+                    <p style="text-align: center; margin-top: 10px;">2/4</p>
+                </div>
+                <div class="fraction-vis">
+                    <div class="fraction-part" style="height: 50%;"></div>
+                    <p style="text-align: center; margin-top: 10px;">4/8</p>
+                </div>
+            </div>
+            
+            <h3>Para que servem?</h3>
+            <p>Permitem simplificar cálculos, comparar frações e resolver problemas matemáticos de forma mais eficiente.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Se uma receita pede 1/2 xícara de açúcar e você só tem medidor de 1/4, você pode usar 2/4 (duas medidas de 1/4) que é equivalente a 1/2.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Encontre frações equivalentes:</h3>
+                <p>Digite uma fração (ex: 1/2) e veja equivalentes:</p>
+                <input type="number" id="num1" placeholder="Numerador" value="1">
+                <span>/</span>
+                <input type="number" id="den1" placeholder="Denominador" value="2">
+                <button onclick="findEquivalents()">Calcular</button>
+                <div id="equivalentResult" class="result"></div>
+            </div>
+        </div>
+        
+        <!-- Números Decimais -->
+        <div id="decimais" class="topic">
+            <h2>Números Decimais: Leitura, Escrita e Comparação</h2>
+            
+            <h3>O que são?</h3>
+            <p>Números decimais são uma forma de representar frações usando vírgula para separar a parte inteira da parte decimal.</p>
+            
+            <div class="visualization">
+                <div class="decimal-vis">
+                    <p>0,5 = 5/10 = 1/2</p>
+                </div>
+            </div>
+            
+            <h3>Para que servem?</h3>
+            <p>Os números decimais são usados em medidas precisas, valores monetários, cálculos científicos e em muitas situações do dia a dia.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Quando você vê o preço de um produto como R$ 3,50, isso representa três reais inteiros e cinquenta centavos (meio real).</p>
+                <p>Se sua altura é 1,65 m, isso significa 1 metro e 65 centímetros.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Compare os decimais:</h3>
+                <p>Qual é maior: 0,7 ou 0,65?</p>
+                <button onclick="alert('0,7 é maior que 0,65 porque 70 centésimos é maior que 65 centésimos.')">Ver resposta</button>
+            </div>
+        </div>
+        
+        <!-- Operações com Decimais -->
+        <div id="operacoes" class="topic">
+            <h2>Operações com Decimais (Adição e Subtração)</h2>
+            
+            <h3>O que são?</h3>
+            <p>São as operações matemáticas básicas realizadas com números decimais, tomando cuidado para alinhar as vírgulas.</p>
+            
+            <div class="operation-box">
+                <p>Exemplo de adição: 3,75 + 2,5 = 6,25</p>
+                <p>Exemplo de subtração: 5,40 - 2,35 = 3,05</p>
+            </div>
+            
+            <h3>Para que servem?</h3>
+            <p>Essas operações são fundamentais para resolver problemas do cotidiano que envolvem medidas, dinheiro e qualquer situação que precise de cálculos precisos.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Se você tem R$ 10,50 e compra um lanche de R$ 7,25, quanto resta? R$ 10,50 - R$ 7,25 = R$ 3,25</p>
+                <p>Se você percorre 2,75 km de manhã e 3,5 km à tarde, quantos km percorreu no total? 2,75 + 3,5 = 6,25 km</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Pratique operações com decimais:</h3>
+                <input type="number" step="0.01" id="decimal1" placeholder="Número 1" value="5.50">
+                <select id="operation">
+                    <option value="+">+</option>
+                    <option value="-">-</option>
+                </select>
+                <input type="number" step="0.01" id="decimal2" placeholder="Número 2" value="2.25">
+                <button onclick="calculateDecimals()">Calcular</button>
+                <div id="decimalResult" class="result"></div>
+            </div>
+        </div>
+        
+        <!-- Sistema Monetário -->
+        <div id="monetario" class="topic">
+            <h2>Sistema Monetário (Uso de Decimais em Situações Cotidianas)</h2>
+            
+            <h3>O que é?</h3>
+            <p>O sistema monetário brasileiro (Real) utiliza decimais para representar valores, onde 1 Real = 100 centavos.</p>
+            
+            <div class="visualization">
+                <div class="money-vis">
+                    <div class="coin">R$ 1,00</div>
+                    <div class="coin">R$ 0,50</div>
+                    <div class="coin">R$ 0,25</div>
+                    <div class="coin">R$ 0,10</div>
+                    <div class="coin">R$ 0,05</div>
+                </div>
+            </div>
+            
+            <h3>Para que serve?</h3>
+            <p>Permite representar valores de bens, serviços e transações financeiras de forma precisa, facilitando o comércio e o controle financeiro.</p>
+            
+            <h3>Exemplo do cotidiano:</h3>
+            <div class="example-box">
+                <p>Quando você vai ao mercado e compra produtos com preços como R$ 4,99, R$ 2,50 e R$ 6,75.</p>
+                <p>Ao receber troco de uma compra: se você paga R$ 10,00 por um produto de R$ 7,50, recebe R$ 2,50 de troco.</p>
+            </div>
+            
+            <div class="interactive-box">
+                <h3>Simule uma compra:</h3>
+                <p>Preço do produto: R$ <input type="number" step="0.01" id="productPrice" placeholder="Preço" value="15.75"></p>
+                <p>Valor pago: R$ <input type="number" step="0.01" id="amountPaid" placeholder="Valor pago" value="20.00"></p>
+                <button onclick="calculateChange()">Calcular troco</button>
+                <div id="changeResult" class="result"></div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Página educativa sobre Frações e Decimais - 3º Bimestre</p>
+        <p>© 2023 - Matemática Divertida</p>
+    </footer>
+
+    <script>
+        // Função para mostrar o tópico selecionado e ocultar os outros
+        function showTopic(topicId) {
+            // Oculta todos os tópicos
+            const topics = document.querySelectorAll('.topic');
+            topics.forEach(topic => {
+                topic.classList.remove('visible');
+            });
+            
+            // Mostra o tópico selecionado
+            const selectedTopic = document.getElementById(topicId);
+            selectedTopic.classList.add('visible');
+            
+            // Scroll suave até o tópico
+            selectedTopic.scrollIntoView({ behavior: 'smooth' });
+            
+            // Animação das frações
+            if (topicId === 'fracoes') {
+                animateFractions();
+            }
+        }
+        
+        // Animação para as frações
+        function animateFractions() {
+            const frac1 = document.getElementById('frac1');
+            const frac2 = document.getElementById('frac2');
+            
+            // Reseta as alturas
+            frac1.style.height = '0%';
+            frac2.style.height = '0%';
+            
+            // Anima após um pequeno delay
+            setTimeout(() => {
+                frac1.style.height = '75%';
+            }, 300);
+            
+            setTimeout(() => {
+                frac2.style.height = '40%';
+            }, 1000);
+        }
+        
+        // Encontrar frações equivalentes
+        function findEquivalents() {
+            const numerator = parseInt(document.getElementById('num1').value);
+            const denominator = parseInt(document.getElementById('den1').value);
+            
+            if (isNaN(numerator) || isNaN(denominator) || denominator === 0) {
+                alert('Por favor, insira valores válidos para numerador e denominador!');
+                return;
+            }
+            
+            let equivalents = [];
+            for (let i = 2; i <= 10; i++) {
+                equivalents.push(`${numerator * i}/${denominator * i}`);
+            }
+            
+            document.getElementById('equivalentResult').innerHTML = 
+                `Frações equivalentes: ${equivalents.join(', ')}`;
+        }
+        
+        // Calcular operações com decimais
+        function calculateDecimals() {
+            const num1 = parseFloat(document.getElementById('decimal1').value);
+            const num2 = parseFloat(document.getElementById('decimal2').value);
+            const operation = document.getElementById('operation').value;
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                alert('Por favor, insira números válidos!');
+                return;
+            }
+            
+            let result;
+            if (operation === '+') {
+                result = num1 + num2;
+            } else {
+                result = num1 - num2;
+            }
+            
+            document.getElementById('decimalResult').innerHTML = `Resultado: ${result.toFixed(2)}`;
+        }
+        
+        // Calcular troco
+        function calculateChange() {
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const paid = parseFloat(document.getElementById('amountPaid').value);
+            
+            if (isNaN(price) || isNaN(paid)) {
+                alert('Por favor, insira valores válidos!');
+                return;
+            }
+            
+            if (paid < price) {
+                alert('O valor pago é insuficiente para comprar o produto!');
+                return;
+            }
+            
+            const change = paid - price;
+            document.getElementById('changeResult').innerHTML = `Troco: R$ ${change.toFixed(2)}`;
+        }
+        
+        // Inicializa a página mostrando o primeiro tópico
+        window.onload = function() {
+            showTopic('fracoes');
+            
+            // Adiciona observador de interseção para animar os tópicos quando aparecem na tela
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observa todos os tópicos
+            document.querySelectorAll('.topic').forEach(topic => {
+                observer.observe(topic);
+            });
+        };
+    </script>
+</body>
+</html>
